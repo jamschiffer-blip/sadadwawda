@@ -1,21 +1,21 @@
 
 import org.example.BMIRechner;
-import  org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestBMIRechner {
 
     private BMIRechner myBmiCalculator;
 
-    @Before
+    @BeforeEach
     public void before() {
         myBmiCalculator = new BMIRechner();
     }
 
-    @After
+    @AfterEach
     public void after() {
         myBmiCalculator = null;
     }
