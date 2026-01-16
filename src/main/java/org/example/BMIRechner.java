@@ -6,7 +6,7 @@ public class BMIRechner {
 
     }
 
-    public int calculateBMI(int weightInKG, int heightInCM)
+    public double calculateBMI(double weightInKG, double heightInCM)
     {
         return(10000 * weightInKG) / (heightInCM * heightInCM);
     }

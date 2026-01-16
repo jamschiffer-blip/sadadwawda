@@ -22,13 +22,13 @@ public class TestBMIRechner {
 
     @Test
     public void testCalculateBMI_1() {
-        int heightInCM = 183;
-        int weightInKG = 80;
+        double heightInCM = 183;
+        double weightInKG = 80;
 
-        int bmiExpected = 23;
-        int bmiCalculated = myBmiCalculator.calculateBMI(weightInKG, heightInCM);
+        double bmiExpected = 23;
+        double bmiCalculated = myBmiCalculator.calculateBMI(weightInKG, heightInCM);
 
-        assertEquals(bmiExpected, bmiCalculated);
+        assertEquals(bmiExpected, bmiCalculated,0.05);
     }
 }
 
