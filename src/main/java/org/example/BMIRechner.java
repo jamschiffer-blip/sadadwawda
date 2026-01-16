@@ -1,6 +1,10 @@
 package org.example;
 
 public class BMIRechner {
+    double UntereGrenzeGewicht=30;
+    double ObereGrenzeGewicht=201;
+    double UntereGrenzeGroesse = 100;
+    double ObereGrenzeGroesse=251;
     public BMIRechner()
     {
 
@@ -8,6 +12,7 @@ public class BMIRechner {
 
     public double calculateBMI(double weightInKG, double heightInCM)
     {
+        if(weightInKG<=UntereGrenzeGewicht||weightInKG>=ObereGrenzeGewicht||heightInCM<=UntereGrenzeGroesse||heightInCM>=ObereGrenzeGroesse) return 0;
         return(10000 * weightInKG) / (heightInCM * heightInCM);
     }
     public String calculateBMIRecommendation(double BMI){

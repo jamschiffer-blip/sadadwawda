@@ -21,15 +21,60 @@ public class TestBMIRechner {
     }
 
     @Test
-    public void testCalculateBMI_1() {
-        double heightInCM = 183;
-        double weightInKG = 80;
+    public void testCalculateBMI_normalCase() {
+        int heightInCM = 177;
+        int weightInKG = 85;
 
-        double bmiExpected = 23;
-        double bmiCalculated = myBmiCalculator.calculateBMI(weightInKG, heightInCM);
+        int bmiExpected = 27;
+        int bmiCalculated = (int) myBmiCalculator.calculateBMI(weightInKG, heightInCM);
 
-        assertEquals(bmiExpected, bmiCalculated,0.05);
+        assertEquals(bmiExpected, bmiCalculated);
+    }
+
+    @Test
+    public void testCalculateBMI_negativeWeight_returns0() {
+        int heightInCM = 177;
+        int weightInKG = -5;
+
+        int bmiExpected = 0;
+        int bmiCalculated = (int) myBmiCalculator.calculateBMI(weightInKG, heightInCM);
+
+        assertEquals(bmiExpected, bmiCalculated);
+    }
+
+    @Test
+    public void testCalculateBMI_tooHighWeight_returns0() {
+        int heightInCM = 177;
+        int weightInKG = 233;
+
+        int bmiExpected = 0;
+        int bmiCalculated = (int) myBmiCalculator.calculateBMI(weightInKG, heightInCM);
+
+        assertEquals(bmiExpected, bmiCalculated);
+    }
+
+    @Test
+    public void testCalculateBMI_tooSmallHeight_returns0() {
+        int heightInCM = 78;
+        int weightInKG = 85;
+
+        int bmiExpected = 0;
+        int bmiCalculated = (int) myBmiCalculator.calculateBMI(weightInKG, heightInCM);
+
+        assertEquals(bmiExpected, bmiCalculated);
+    }
+
+    @Test
+    public void testCalculateBMI_tooLargeHeight_returns0() {
+        int heightInCM = 820;
+        int weightInKG = 85;
+
+        int bmiExpected = 0;
+        int bmiCalculated = (int) myBmiCalculator.calculateBMI(weightInKG, heightInCM);
+
+        assertEquals(bmiExpected, bmiCalculated);
     }
 }
+
 
 
