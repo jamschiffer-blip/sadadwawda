@@ -10,9 +10,10 @@ public class BMIRechner {
 
     }
 
-    public double calculateBMI(double weightInKG, double heightInCM)
+    public double calculateBMI(double weightInKG, double heightInCM) throws NotAllowedWeightException,NotAllowedHeightException
     {
-        if(weightInKG<=UntereGrenzeGewicht||weightInKG>=ObereGrenzeGewicht||heightInCM<=UntereGrenzeGroesse||heightInCM>=ObereGrenzeGroesse) return 0;
+        if(weightInKG<=UntereGrenzeGewicht||weightInKG>=ObereGrenzeGewicht) throw new NotAllowedWeightException("Gültiges Gewicht eingeben");
+        if(heightInCM<=UntereGrenzeGroesse||heightInCM>=ObereGrenzeGroesse) throw new NotAllowedHeightException("Gültige Groesse eingeben");
         return(10000 * weightInKG) / (heightInCM * heightInCM);
     }
     public String calculateBMIRecommendation(double BMI){
