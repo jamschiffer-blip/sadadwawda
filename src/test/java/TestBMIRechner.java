@@ -3,6 +3,8 @@ import org.example.BMIRechner;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -20,60 +22,20 @@ public class TestBMIRechner {
         myBmiCalculator = null;
     }
 
-    @Test
-    public void testCalculateBMI_normalCase() {
-        int heightInCM = 177;
-        int weightInKG = 85;
 
-        int bmiExpected = 27;
+    @ParameterizedTest
+    @CsvSource({
+            "177,85,27",
+            "177,-5,0",
+            "177,233,0",
+            "78,85,0",
+            "820,85,0"
+    })
+    void testCalculateBMI(int heightInCM, int weightInKG, int bmiExpected) {
         int bmiCalculated = (int) myBmiCalculator.calculateBMI(weightInKG, heightInCM);
-
         assertEquals(bmiExpected, bmiCalculated);
     }
 
-    @Test
-    public void testCalculateBMI_negativeWeight_returns0() {
-        int heightInCM = 177;
-        int weightInKG = -5;
-
-        int bmiExpected = 0;
-        int bmiCalculated = (int) myBmiCalculator.calculateBMI(weightInKG, heightInCM);
-
-        assertEquals(bmiExpected, bmiCalculated);
-    }
-
-    @Test
-    public void testCalculateBMI_tooHighWeight_returns0() {
-        int heightInCM = 177;
-        int weightInKG = 233;
-
-        int bmiExpected = 0;
-        int bmiCalculated = (int) myBmiCalculator.calculateBMI(weightInKG, heightInCM);
-
-        assertEquals(bmiExpected, bmiCalculated);
-    }
-
-    @Test
-    public void testCalculateBMI_tooSmallHeight_returns0() {
-        int heightInCM = 78;
-        int weightInKG = 85;
-
-        int bmiExpected = 0;
-        int bmiCalculated = (int) myBmiCalculator.calculateBMI(weightInKG, heightInCM);
-
-        assertEquals(bmiExpected, bmiCalculated);
-    }
-
-    @Test
-    public void testCalculateBMI_tooLargeHeight_returns0() {
-        int heightInCM = 820;
-        int weightInKG = 85;
-
-        int bmiExpected = 0;
-        int bmiCalculated = (int) myBmiCalculator.calculateBMI(weightInKG, heightInCM);
-
-        assertEquals(bmiExpected, bmiCalculated);
-    }
 }
 
 
